@@ -1,0 +1,504 @@
+@import "tailwindcss";
+
+/*
+ * Tax Workbench Design System
+ * Aesthetic: "Professional Precision" - Clean, data-dense, authoritative
+ * Typography: IBM Plex Sans KR (body) + JetBrains Mono (data/numbers)
+ * Palette: Deep navy anchored, with sharp status accents
+ */
+
+@theme {
+  /* --- Typography --- */
+  --font-sans: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  /* --- Semantic Color Tokens (Light) --- */
+  --color-surface: #fafbfc;
+  --color-surface-raised: #ffffff;
+  --color-surface-overlay: #ffffff;
+  --color-surface-sunken: #f1f3f5;
+
+  --color-border: #e2e6ea;
+  --color-border-strong: #ced4da;
+  --color-border-focus: #3b6df0;
+
+  --color-text-primary: #1a1d23;
+  --color-text-secondary: #5a6169;
+  --color-text-tertiary: #8b929a;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #3b6df0;
+
+  /* Brand - Deep navy */
+  --color-brand: #1e2a4a;
+  --color-brand-light: #2d3f6b;
+  --color-brand-accent: #3b6df0;
+  --color-brand-accent-hover: #2d5ad4;
+
+  /* Status colors */
+  --color-status-todo: #6b7280;
+  --color-status-todo-bg: #f3f4f6;
+  --color-status-progress: #3b82f6;
+  --color-status-progress-bg: #eff6ff;
+  --color-status-done: #10b981;
+  --color-status-done-bg: #ecfdf5;
+  --color-status-hold: #f59e0b;
+  --color-status-hold-bg: #fffbeb;
+
+  /* Urgency */
+  --color-urgent-overdue: #ef4444;
+  --color-urgent-overdue-bg: #fef2f2;
+  --color-urgent-today: #f97316;
+  --color-urgent-today-bg: #fff7ed;
+  --color-urgent-week: #f59e0b;
+  --color-urgent-week-bg: #fffbeb;
+
+  /* Tier */
+  --color-tier-vip: #d4a017;
+  --color-tier-vip-bg: #fef9e7;
+  --color-tier-premium: #8b5cf6;
+  --color-tier-premium-bg: #f5f3ff;
+
+  /* Feedback */
+  --color-success: #10b981;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #f59e0b;
+  --color-warning-bg: #fffbeb;
+  --color-error: #ef4444;
+  --color-error-bg: #fef2f2;
+  --color-info: #3b82f6;
+  --color-info-bg: #eff6ff;
+
+  /* Selection / Focus */
+  --color-selection: #3b6df0;
+  --color-selection-bg: #c7d7fe;
+  --color-row-hover: #f8f9fb;
+  --color-row-selected: #eef2ff;
+  --color-cell-editing: #ffffff;
+
+  /* Saved flash */
+  --color-saved-flash: #d1fae5;
+}
+
+/* --- Dark Mode ---
+ * .dark class: explicit dark mode via ThemeProvider
+ * @media prefers-color-scheme: system-level dark mode when no explicit .light class is set
+ */
+.dark,
+:root:not(.light):not(.dark) {
+  /* Applied via .dark class OR system preference (handled by @media below) */
+}
+
+.dark {
+  --color-surface: #0f1117;
+  --color-surface-raised: #1a1d27;
+  --color-surface-overlay: #22252f;
+  --color-surface-sunken: #0a0c10;
+
+  --color-border: #2a2d37;
+  --color-border-strong: #3a3e4a;
+  --color-border-focus: #5b8af0;
+
+  --color-text-primary: #e8eaed;
+  --color-text-secondary: #9aa0a9;
+  --color-text-tertiary: #6b717a;
+  --color-text-inverse: #0f1117;
+  --color-text-link: #6b8ff0;
+
+  --color-brand: #c8d0e0;
+  --color-brand-light: #3a4f80;
+  --color-brand-accent: #5b8af0;
+  --color-brand-accent-hover: #7aa0f4;
+
+  --color-status-todo-bg: #1f2127;
+  --color-status-progress-bg: #1a2540;
+  --color-status-done-bg: #142b24;
+  --color-status-hold-bg: #2b2210;
+
+  --color-urgent-overdue-bg: #2b1515;
+  --color-urgent-today-bg: #2b2010;
+  --color-urgent-week-bg: #2b2210;
+
+  --color-tier-vip-bg: #2b2510;
+  --color-tier-premium-bg: #1f1a30;
+
+  --color-success-bg: #142b24;
+  --color-warning-bg: #2b2210;
+  --color-error-bg: #2b1515;
+  --color-info-bg: #1a2540;
+
+  --color-selection-bg: #1a2540;
+  --color-row-hover: #1e2130;
+  --color-row-selected: #1a2540;
+  --color-cell-editing: #1a1d27;
+
+  --color-saved-flash: #142b24;
+}
+
+/* System dark preference: apply dark variables when no explicit theme class is set */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    --color-surface: #0f1117;
+    --color-surface-raised: #1a1d27;
+    --color-surface-overlay: #22252f;
+    --color-surface-sunken: #0a0c10;
+
+    --color-border: #2a2d37;
+    --color-border-strong: #3a3e4a;
+    --color-border-focus: #5b8af0;
+
+    --color-text-primary: #e8eaed;
+    --color-text-secondary: #9aa0a9;
+    --color-text-tertiary: #6b717a;
+    --color-text-inverse: #0f1117;
+    --color-text-link: #6b8ff0;
+
+    --color-brand: #c8d0e0;
+    --color-brand-light: #3a4f80;
+    --color-brand-accent: #5b8af0;
+    --color-brand-accent-hover: #7aa0f4;
+
+    --color-status-todo-bg: #1f2127;
+    --color-status-progress-bg: #1a2540;
+    --color-status-done-bg: #142b24;
+    --color-status-hold-bg: #2b2210;
+
+    --color-urgent-overdue-bg: #2b1515;
+    --color-urgent-today-bg: #2b2010;
+    --color-urgent-week-bg: #2b2210;
+
+    --color-tier-vip-bg: #2b2510;
+    --color-tier-premium-bg: #1f1a30;
+
+    --color-success-bg: #142b24;
+    --color-warning-bg: #2b2210;
+    --color-error-bg: #2b1515;
+    --color-info-bg: #1a2540;
+
+    --color-selection-bg: #1a2540;
+    --color-row-hover: #1e2130;
+    --color-row-selected: #1a2540;
+    --color-cell-editing: #1a1d27;
+
+    --color-saved-flash: #142b24;
+  }
+}
+
+/* Override selection color to be clearly visible */
+:root {
+  --color-selection-bg: #c7d7fe;
+}
+
+/* --- Base styles --- */
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular numbers for data columns */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* Grid cell transition for saved flash */
+@keyframes saved-flash {
+  0% { background-color: var(--color-saved-flash); }
+  100% { background-color: transparent; }
+}
+
+.animate-saved {
+  animation: saved-flash 0.6s ease-out;
+}
+
+/* Focus ring utility */
+.focus-ring {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-sunken);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 7px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* --- Interaction: hover/cursor/animation --- */
+
+/* Editable cell hover */
+.cell-editable:hover {
+  background-color: color-mix(in srgb, var(--color-info-bg) 30%, transparent);
+  cursor: cell;
+}
+
+/* Button hover */
+.btn-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-hover:hover {
+  transform: scale(1.02);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08);
+}
+
+/* Status badge hover */
+.badge-hover {
+  transition: transform 0.12s ease;
+}
+.badge-hover:hover {
+  transform: scale(1.05);
+}
+
+/* Dashboard card hover */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+}
+
+/* Quick filter chip hover */
+.chip-hover {
+  transition: box-shadow 0.15s ease;
+}
+.chip-hover:hover {
+  box-shadow: 0 0 0 2px var(--color-border-focus);
+}
+
+/* Column header hover */
+.header-hover:hover {
+  background-color: var(--color-surface-sunken);
+}
+
+/* Cursor utilities */
+.cursor-cell { cursor: cell; }
+.cursor-col-resize { cursor: col-resize; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* --- Keyframe animations --- */
+
+@keyframes save-ripple {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.animate-save-ripple {
+  animation: save-ripple 0.5s ease-out;
+}
+
+@keyframes row-enter {
+  0% { opacity: 0; transform: translateY(-8px); }
+  50% { background-color: var(--color-saved-flash); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-row-enter {
+  animation: row-enter 0.35s ease-out;
+}
+
+@keyframes row-exit {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-30px); }
+}
+.animate-row-exit {
+  animation: row-exit 0.25s ease-in forwards;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes count-up {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-count-up {
+  animation: count-up 0.4s ease-out;
+}
+
+/* Edit hint tooltip */
+.edit-hint-tooltip {
+  position: fixed;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  font-size: 12px;
+  color: var(--color-text-primary);
+  pointer-events: auto;
+  animation: hint-enter 0.3s ease-out;
+}
+
+@keyframes hint-enter {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating status bar for drag selection */
+.floating-status-bar {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--color-surface-overlay);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.15);
+  animation: float-up 0.25s ease-out;
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* --- Loading & Export Animations --- */
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dialogEnter {
+  0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shimmerBar {
+  0% { transform: translateX(-100%); width: 40%; }
+  50% { width: 60%; }
+  100% { transform: translateX(300%); width: 40%; }
+}
+
+@keyframes pulseSub {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes syncDot {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes loadingEnter {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes tableFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.animate-dialog-enter {
+  animation: dialogEnter 0.2s ease-out;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 1.5s linear infinite;
+}
+
+.animate-shimmer-bar {
+  animation: shimmerBar 1.8s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSub 2s ease-in-out infinite;
+}
+
+.animate-sync-dot-1 {
+  animation: syncDot 1.2s ease-in-out infinite;
+  animation-delay: 0s;
+}
+.animate-sync-dot-2 {
+  animation: syncDot 1.2s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+.animate-sync-dot-3 {
+  animation: syncDot 1.2s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+.animate-loading-enter {
+  animation: loadingEnter 0.3s ease-out;
+}
+
+.animate-table-fadein {
+  animation: tableFadeIn 0.4s ease-out;
+}
+
+/* Indeterminate progress bar for bulk operations */
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); width: 30%; }
+  50% { width: 50%; }
+  100% { transform: translateX(400%); width: 30%; }
+}
+.animate-indeterminate-bar {
+  animation: indeterminate 1.2s ease-in-out infinite;
+}
+
+/* Print mode: always light */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}

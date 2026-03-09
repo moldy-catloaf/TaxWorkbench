@@ -1,0 +1,22 @@
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        show_sql: false
+
+seed:
+  enabled: true
+  mode: 40k  # 10k, 40k, 50k, or 100k
+  history: true  # generate field_change_log per work_item (33 per item)
+
+logging:
+  level:
+    com.taxworkbench: DEBUG
+    org.hibernate.SQL: DEBUG
